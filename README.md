@@ -32,8 +32,14 @@ result is cached for `cache_seconds`. Claims in the signed token win over userin
     implementation("tcj:misk-oidc:0.1.0")
     testImplementation(testFixtures("tcj:misk-oidc:0.1.0"))   // FakeIdp: an in-process issuer that mints tokens
 
-It is not published anywhere yet. Consumers build it from a sibling checkout with a composite build
-in their `settings.gradle.kts`:
+It is not on Maven Central. Consumers pull it straight from this repository as a Gradle source
+dependency, in their `settings.gradle.kts` (version `0.1.0` resolves to the git tag `0.1.0`):
+
+    sourceControl {
+      gitRepository(uri("https://github.com/traviscj/misk-oidc.git")) { producesModule("tcj:misk-oidc") }
+    }
+
+or, to work on both at once, from a sibling checkout as a composite build:
 
     file("../misk-oidc").takeIf { it.isDirectory }?.let { includeBuild(it) }
 
@@ -43,3 +49,7 @@ in their `settings.gradle.kts`:
     ./gradlew test
     OIDC_LIVE_ISSUER=https://id.example.net ./gradlew test --tests '*OidcAuthTest*' -i   # real discovery + JWKS
     # add OIDC_LIVE_AUDIENCE=<client id> OIDC_LIVE_TOKEN=<jwt> to verify a real token and print who it is
+
+## License
+
+MIT.

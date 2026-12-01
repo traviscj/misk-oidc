@@ -1,5 +1,7 @@
 # misk-oidc
 
+[![ci](https://github.com/traviscj/misk-oidc/actions/workflows/ci.yml/badge.svg)](https://github.com/traviscj/misk-oidc/actions/workflows/ci.yml)
+
 OIDC bearer-token authentication for [misk](https://github.com/cashapp/misk) services. Written
 against Pocket ID; nothing in it is Pocket ID specific.
 
